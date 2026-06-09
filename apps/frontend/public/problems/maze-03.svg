@@ -1,0 +1,11 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" fill="#10212A"/>
+  <rect x="74" y="74" width="1052" height="752" rx="38" fill="#16313C" stroke="#F5E8CC" stroke-width="4"/>
+  <circle cx="330" cy="450" r="120" fill="#23495A"/>
+  <circle cx="600" cy="450" r="150" fill="#B54E1F"/>
+  <circle cx="870" cy="450" r="120" fill="#23495A"/>
+  <text x="330" y="475" fill="#F5E8CC" font-family="Arial, sans-serif" font-size="120" font-weight="700" text-anchor="middle">1</text>
+  <text x="600" y="485" fill="#FFF4E3" font-family="Arial, sans-serif" font-size="160" font-weight="700" text-anchor="middle">3</text>
+  <text x="870" y="475" fill="#F5E8CC" font-family="Arial, sans-serif" font-size="120" font-weight="700" text-anchor="middle">5</text>
+  <text x="600" y="214" fill="#F5E8CC" font-family="Arial, sans-serif" font-size="42" letter-spacing="9" text-anchor="middle">THE CENTER KEY OPENS THE LAST LOCK</text>
+</svg>

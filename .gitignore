@@ -1,0 +1,10 @@
+apps/frontend/.next/
+apps/frontend/out/
+apps/frontend/node_modules/
+apps/backend/dist/
+apps/backend/coverage/
+apps/backend/node_modules/
+*.log
+.env
+.env.local
+.env.production

@@ -1,0 +1,11 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" fill="#10212A"/>
+  <rect x="88" y="84" width="1024" height="732" rx="40" fill="#142B35" stroke="#F5E8CC" stroke-width="4"/>
+  <rect x="168" y="230" width="240" height="390" rx="34" fill="#3D6B8C"/>
+  <rect x="480" y="190" width="240" height="430" rx="34" fill="#B53E24"/>
+  <rect x="792" y="230" width="240" height="390" rx="34" fill="#E5E0D0"/>
+  <text x="288" y="430" fill="#F5E8CC" font-family="Arial, sans-serif" font-size="54" font-weight="700" text-anchor="middle">CYAN</text>
+  <text x="600" y="430" fill="#FFF4E3" font-family="Arial, sans-serif" font-size="64" font-weight="700" text-anchor="middle">RED</text>
+  <text x="912" y="430" fill="#10212A" font-family="Arial, sans-serif" font-size="54" font-weight="700" text-anchor="middle">WHITE</text>
+  <text x="600" y="708" fill="#F5E8CC" font-family="Arial, sans-serif" font-size="42" letter-spacing="8" text-anchor="middle">CHOOSE THE WARM DOOR</text>
+</svg>

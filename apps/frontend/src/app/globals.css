@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4ebd8;
+  --background-strong: #e3d0b0;
+  --surface: rgba(255, 248, 236, 0.78);
+  --surface-strong: rgba(255, 252, 246, 0.9);
+  --foreground: #221f1a;
+  --muted: #6a5f53;
+  --line: rgba(34, 31, 26, 0.12);
+  --accent: #b54e1f;
+  --accent-soft: #f7d4b1;
+  --accent-deep: #6f2a11;
+  --teal: #213d48;
+  --success: #1f7a59;
+  --warning: #c67a21;
+  --danger: #ab3434;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgba(247, 212, 177, 0.88), transparent 28%),
+    radial-gradient(circle at 85% 18%, rgba(181, 78, 31, 0.18), transparent 24%),
+    linear-gradient(135deg, #f8f0df 0%, #ead8b8 50%, #d6c09d 100%);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 24%),
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.35), transparent 18%),
+    linear-gradient(135deg, #f8f0df 0%, #ead8b8 50%, #d6c09d 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(34, 31, 26, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 31, 26, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(181, 78, 31, 0.24);
+}
+
+.surface-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(20px);
+}
+
+.headline {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.stat-value {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: -0.06em;
+}

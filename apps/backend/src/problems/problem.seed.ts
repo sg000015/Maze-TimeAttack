@@ -1,0 +1,32 @@
+export const seededProblems = [
+    {
+        _id: 'maze-01',
+        title: '문 1. 미로의 시작',
+        imagePath: '/problems/maze-01.svg',
+        answers: ['north', '북', '북쪽'],
+        timeLimitSeconds: 90,
+        hint: '가장 위쪽 방향을 찾으세요.',
+        isActive: true,
+        releaseAt: null,
+    },
+    {
+        _id: 'maze-02',
+        title: '문 2. 색의 문',
+        imagePath: '/problems/maze-02.svg',
+        answers: ['red', '빨강', '빨간색'],
+        timeLimitSeconds: 75,
+        hint: '따뜻한 계열의 대표 색입니다.',
+        isActive: true,
+        releaseAt: null,
+    },
+    {
+        _id: 'maze-03',
+        title: '문 3. 숫자의 방',
+        imagePath: '/problems/maze-03.svg',
+        answers: ['3', 'three', '셋'],
+        timeLimitSeconds: 60,
+        hint: '홀수이며 가장 작은 완전수 다음입니다.',
+        isActive: true,
+        releaseAt: null,
+    },
+] as const;

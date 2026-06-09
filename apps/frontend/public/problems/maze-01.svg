@@ -1,0 +1,8 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" fill="#10212A"/>
+  <rect x="72" y="72" width="1056" height="756" rx="36" fill="#16323D" stroke="#F3E5C8" stroke-width="4"/>
+  <path d="M600 158L720 332H646V514H554V332H480L600 158Z" fill="#F0C287"/>
+  <rect x="208" y="612" width="784" height="128" rx="28" fill="#0E1B22" stroke="#F3E5C8" stroke-width="2"/>
+  <text x="600" y="686" fill="#F5E8CC" font-family="Arial, sans-serif" font-size="80" font-weight="700" text-anchor="middle">NORTH</text>
+  <text x="600" y="264" fill="#F9F1E0" font-family="Arial, sans-serif" font-size="42" letter-spacing="10" text-anchor="middle">FIRST DIRECTION</text>
+</svg>
