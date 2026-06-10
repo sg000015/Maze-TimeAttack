@@ -14,12 +14,18 @@ import { RankingsModule } from './rankings/rankings.module';
     }),
     MongooseModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (configService: ConfigService) => ({
-        uri:
-          configService.get<string>('MONGO_URI') ??
-          'mongodb://127.0.0.1:27017/maze-timeattack',
-        serverSelectionTimeoutMS: 5000,
-      }),
+      useFactory: (configService: ConfigService) => {
+        const uri = configService.get<string>('MONGO_URI');
+
+        if (!uri) {
+          throw new Error('MONGO_URI must be set.');
+        }
+
+        return {
+          uri,
+          serverSelectionTimeoutMS: 5000,
+        };
+      },
     }),
     AuthModule,
     ProblemsModule,

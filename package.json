@@ -2,6 +2,7 @@
     "name": "maze-timeattack",
     "private": true,
     "scripts": {
+        "dev": "node scripts/dev.cjs",
         "dev:frontend": "npm --prefix apps/frontend run dev",
         "dev:backend": "npm --prefix apps/backend run start:dev",
         "build:frontend": "npm --prefix apps/frontend run build",

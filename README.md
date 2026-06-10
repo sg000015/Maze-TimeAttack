@@ -6,7 +6,7 @@ Nest API and Next static frontend for a quiz time-attack service.
 
 - `apps/frontend`: Next.js App Router frontend that builds to static files for S3.
 - `apps/backend`: NestJS API with MongoDB, answer validation, timers, progress tracking, and rankings.
-- `docker-compose.yml`: Local or server-side backend + MongoDB runtime.
+- `docker-compose.yml`: Backend runtime that connects to the shared MongoDB server.
 
 ## Core flow
 
@@ -19,7 +19,7 @@ Nest API and Next static frontend for a quiz time-attack service.
 
 ## Problem format
 
-Backend seed data uses this shape:
+Store problems directly in the remote MongoDB `timeattack.problems` collection using this shape:
 
 ```ts
 {
@@ -34,21 +34,41 @@ Backend seed data uses this shape:
 }
 ```
 
-Edit [apps/backend/src/problems/problem.seed.ts](apps/backend/src/problems/problem.seed.ts) to add or replace problems.
+There is no automatic seeder now. Add, update, or remove problems directly in MongoDB.
 
 ## Local development
 
 Backend env:
 
-1. Copy `apps/backend/.env.example` to `apps/backend/.env` if you want to override defaults.
-2. Start MongoDB locally or use Docker Compose.
+1. Copy `apps/backend/.env.example` to `apps/backend/.env`.
+2. Fill in `MONGO_USER` and `MONGO_PASSWORD` for `mongodb://3.36.136.95:27017/timeattack?authSource=admin`.
+3. Keep `PORT` and `FRONTEND_ORIGIN` as needed for your local machine.
+
+Create the `timeattack` database on the existing MongoDB instance:
+
+1. Open a privileged MongoDB connection to `3.36.136.95:27017` in DataGrip or `mongosh`.
+2. Edit `apps/backend/scripts/init-timeattack.mongosh.js` and replace `CHANGE_ME` with the app password you want to use.
+3. Run the script. It creates or updates the `timeattack_app` user, creates the `timeattack.problems` collection on first write, and upserts one sample problem.
+
+Example with `mongosh`:
+
+```bash
+mongosh "mongodb://ADMIN_USER:ADMIN_PASSWORD@3.36.136.95:27017/admin?authSource=admin" --file apps/backend/scripts/init-timeattack.mongosh.js
+```
 
 Frontend env:
 
 1. Copy `apps/frontend/.env.example` to `apps/frontend/.env.local`.
 2. Set `NEXT_PUBLIC_API_BASE_URL` to your backend API base URL.
+3. Default local ports are frontend `5001` and backend `5000`.
 
 Run locally:
+
+```bash
+npm run dev
+```
+
+Or run each service separately:
 
 ```bash
 npm run dev:backend
@@ -66,13 +86,13 @@ Frontend build output is generated in `apps/frontend/out` and is ready for S3 up
 
 ## Docker backend
 
-Run the backend and MongoDB together:
+Run only the backend container against the shared MongoDB server:
 
 ```bash
 docker compose up --build
 ```
 
-The backend will listen on port `3001` and connect to MongoDB through the internal Docker network.
+The container reads `apps/backend/.env`, listens on port `5000`, and connects to the shared MongoDB server at `3.36.136.95`.
 
 ## API summary
 

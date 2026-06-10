@@ -4,7 +4,6 @@ import {
     ForbiddenException,
     Injectable,
     NotFoundException,
-    OnModuleInit,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
@@ -14,27 +13,16 @@ import {
     ProblemProgress,
 } from '../players/schemas/player.schema';
 import { Problem } from './schemas/problem.schema';
-import { seededProblems } from './problem.seed';
 import { normalizeAnswer } from './problem.utils';
 
 @Injectable()
-export class ProblemsService implements OnModuleInit {
+export class ProblemsService {
     constructor(
         @InjectModel(Problem.name)
         private readonly problemModel: Model<Problem>,
         @InjectModel(Player.name)
         private readonly playerModel: Model<Player>,
     ) { }
-
-    async onModuleInit() {
-        await Promise.all(
-            seededProblems.map((problem) =>
-                this.problemModel
-                    .updateOne({ _id: problem._id }, { $set: problem }, { upsert: true })
-                    .exec(),
-            ),
-        );
-    }
 
     async listForPlayer(player: PlayerDocument) {
         const problems = await this.problemModel.find({ isActive: true }).sort({ _id: 1 }).exec();
